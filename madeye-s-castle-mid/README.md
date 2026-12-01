@@ -1,4 +1,4 @@
-# Madeye's Castle — TryHackMe (Medium)
+# Madeye's Castle - TryHackMe (Medium)
 
 **Techniques:** Blind/error-based SQL injection, offline hash cracking with a
 custom wordlist, SUDO privilege chaining via a restricted editor, PATH
@@ -27,7 +27,7 @@ PORT    STATE SERVICE     VERSION
 445/tcp open  netbios-ssn Samba smbd 4
 ```
 
-SMB signing is enabled but not required — not exploitable on its own here, but
+SMB signing is enabled but not required - not exploitable on its own here, but
 worth noting for a real engagement (relay potential).
 
 ```bash
@@ -57,7 +57,7 @@ sudo nano /etc/hosts
 ## SQL Injection in the Login Form
 
 The login form at `hogwartz-castle.thm` returns a verbose error message that
-echoes back query results — a classic error-based SQLi oracle. Testing a
+echoes back query results - a classic error-based SQLi oracle. Testing a
 single quote in the username field breaks the query and confirms it.
 
 The error message format leaks data a row at a time, so a small script
@@ -85,7 +85,7 @@ while True:
     i += 1
 ```
 
-Running it dumps the full `users` table — names, SHA-512 password hashes, and
+Running it dumps the full `users` table - names, SHA-512 password hashes, and
 a `notes` field. Most rows just taunt the tester ("Congrats on SQL injection…
 keep digging"), but one stands out:
 
@@ -173,13 +173,13 @@ sudo -u hermonine pico /home/hermonine/.ssh/authorized_keys
 
 ![pico editing authorized_keys](images/pico-authorized-keys.png)
 
-Inside `pico`, `Ctrl+R` reads in an external file — pointing it at
+Inside `pico`, `Ctrl+R` reads in an external file - pointing it at
 `/dev/shm/key.pub` inserts the public key directly into `authorized_keys`
 without needing write access to the file directly.
 
 **Why this works:** `pico` has no restricted mode here, so any sudo rule
 granting access to it effectively grants arbitrary file read/write as the
-target user — a well-known class of "GTFOBins"-style sudo misconfiguration.
+target user - a well-known class of "GTFOBins"-style sudo misconfiguration.
 
 ```bash
 ssh -i /dev/shm/key hermonine@localhost
@@ -231,23 +231,23 @@ SUID binary's privileges.
 
 ## Root Cause & Remediation
 
-- **SQL injection in login** — raw user input concatenated into a SQL query.
+- **SQL injection in login** - raw user input concatenated into a SQL query.
   Fix: parameterised queries/prepared statements everywhere, never string
   concatenation for SQL.
-- **Verbose error messages** — the app echoed query output back in error
+- **Verbose error messages** - the app echoed query output back in error
   responses, turning a blind injection into a full data-exfiltration oracle.
   Fix: generic error messages in production, detailed errors only in logs.
-- **Weak, pattern-based passwords** — a password built from a themed wordlist
+- **Weak, pattern-based passwords** - a password built from a themed wordlist
   plus a common mutation rule was crackable offline in minutes. Fix: enforce
   password complexity and length unrelated to any public/guessable theme.
-- **Anonymous SMB share** — provided the wordlist material that made the crack
+- **Anonymous SMB share** - provided the wordlist material that made the crack
   feasible. Fix: disable anonymous/guest SMB access; least privilege on
   shares.
-- **Sudo rule allowing an unrestricted editor as another user** — effectively
+- **Sudo rule allowing an unrestricted editor as another user** - effectively
   grants full file read/write as that user. Fix: avoid granting sudo on
   general-purpose editors; if unavoidable, use restricted editor modes or a
   dedicated, minimal tool.
-- **SUID binary resolving dependencies via `PATH`** — allows privilege
+- **SUID binary resolving dependencies via `PATH`** - allows privilege
   escalation through binary planting. Fix: SUID/SGID binaries must call other
   programs by absolute path and should sanitise/clear `PATH` before executing
   anything.
