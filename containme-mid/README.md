@@ -40,9 +40,9 @@ index.php   (Status: 200) [Size: 329]
 info.php    (Status: 200) [Size: 68950]
 ```
 
-`index.php` is small and unusual next to the default Apache page — worth a closer look.
+`index.php` is small and unusual next to the default Apache page - worth a closer look.
 
-## Initial Access — Command Injection via `path`
+## Initial Access - Command Injection via `path`
 
 Requesting `index.php` directly returns a directory listing and a hint:
 
@@ -62,7 +62,7 @@ curl -s http://10.112.181.80/index.php?path=/home/mike
 ```
 
 This confirms the page runs something like `system("ls -la " . $_GET['path'])`
-server-side with no sanitisation — a classic command injection, not just an LFI.
+server-side with no sanitisation - a classic command injection, not just an LFI.
 Chaining a second command with `;` confirms it:
 
 ```bash
@@ -194,7 +194,7 @@ select * from users;
 ```
 
 The application database stores plaintext credentials, including one for the
-local `root` account — a direct case of password reuse between the app layer
+local `root` account - a direct case of password reuse between the app layer
 and the OS layer.
 
 ```bash
@@ -220,16 +220,16 @@ chain.
 
 ## Root Cause & Remediation
 
-- **Command injection in `index.php`** — user input was passed directly into a
+- **Command injection in `index.php`** - user input was passed directly into a
   shell command. Fix: never build shell commands from user input; if a file
   browser is genuinely needed, whitelist paths and use safe filesystem APIs
   instead of `system()`/`exec()`.
-- **Undocumented SUID binary** — a debug/test binary was left SUID-root in a
+- **Undocumented SUID binary** - a debug/test binary was left SUID-root in a
   non-standard location. Fix: audit `find / -perm -4000` regularly as part of
   hardening, and never ship SUID binaries that execute user-controlled commands.
-- **Password reuse** — the same weak password protected a database account, the
+- **Password reuse** - the same weak password protected a database account, the
   local `root` account, and a zip archive. Fix: unique, randomly generated
   credentials per system/service, backed by a password manager or vault.
-- **SSH private keys left world-unreadable but trustable on sight** — `mike`'s
+- **SSH private keys left world-unreadable but trustable on sight** - `mike`'s
   key had no passphrase. Fix: always passphrase-protect private keys, especially
   ones that grant access to other hosts.
