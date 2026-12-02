@@ -6,6 +6,7 @@ Flags and sensitive values are redacted.
 
 | Room | Difficulty | Techniques |
 |------|-----------|------------|
-| [ContainMe](writeups/containme-mid) | Medium | PHP command injection, SUID abuse, password reuse, pivoting |
-| [Madeye's Castle](writeups/madeye-s-castle-mid) | Medium | SQL injection, offline hash cracking, sudo/editor abuse, SUID PATH hijack |
+| [ContainMe](containme-mid) | Medium | PHP command injection, SUID abuse, password reuse, pivoting |
+| [Madeye's Castle](madeye-s-castle-mid) | Medium | SQL injection, offline hash cracking, sudo/editor abuse, SUID PATH hijack |
 | [OpenEMR](openemr-hard) | Hard | OpenEMR setup abuse, exposed MariaDB, authenticated RCE, rsync argument injection, writable /etc/passwd |
+| [Willow](willow-mid) | Easy/Medium | Encoding puzzle, NFS misconfig, toy RSA recovery, sudo mount abuse, steganography |
