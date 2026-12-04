@@ -13,3 +13,4 @@ Flags and sensitive values are redacted.
 | [CTF Collection Vol.2](ctf-collection-vol2-mid) | Medium | Multi-layer encoding, SQLi + hash cracking, HTTP header/cookie/UA/referer manipulation, client-side obfuscation |
 | [Develpy](develpy-mid) | Medium | Python input() eval-injection RCE, writable root-run script, SUID bash |
 | [Inferno](inferno-mid) | Medium | HTTP basic auth brute-force, Codiad RCE, sudo tee abuse |
+| [Mnemonic](mnemonic-mid) | Medium | ZIP/SSH key cracking, FTP brute-force, custom mnemonic decryption, sudo script exit-flow bug |
