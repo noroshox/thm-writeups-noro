@@ -9,7 +9,7 @@ Flags and sensitive values are redacted.
 | [ContainMe](containme-mid) | Medium | PHP command injection, SUID abuse, password reuse, pivoting |
 | [Madeye's Castle](madeye-s-castle-mid) | Medium | SQL injection, offline hash cracking, sudo/editor abuse, SUID PATH hijack |
 | [OpenEMR](openemr-hard) | Hard | OpenEMR setup abuse, exposed MariaDB, authenticated RCE, rsync argument injection, writable /etc/passwd |
-| [Willow](willow-mid) | Easy/Medium | Encoding puzzle, NFS misconfig, toy RSA recovery, sudo mount abuse, steganography |
+| [Willow](willow-mid) | Medium | Encoding puzzle, NFS misconfig, toy RSA recovery, sudo mount abuse, steganography |
 | [CTF Collection Vol.2](ctf-collection-vol2-mid) | Medium | Multi-layer encoding, SQLi + hash cracking, HTTP header/cookie/UA/referer manipulation, client-side obfuscation |
 | [Develpy](develpy-mid) | Medium | Python input() eval-injection RCE, writable root-run script, SUID bash |
 | [Inferno](inferno-mid) | Medium | HTTP basic auth brute-force, Codiad RCE, sudo tee abuse |
