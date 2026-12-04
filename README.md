@@ -12,3 +12,4 @@ Flags and sensitive values are redacted.
 | [Willow](willow-mid) | Easy/Medium | Encoding puzzle, NFS misconfig, toy RSA recovery, sudo mount abuse, steganography |
 | [CTF Collection Vol.2](ctf-collection-vol2-mid) | Medium | Multi-layer encoding, SQLi + hash cracking, HTTP header/cookie/UA/referer manipulation, client-side obfuscation |
 | [Develpy](develpy-mid) | Medium | Python input() eval-injection RCE, writable root-run script, SUID bash |
+| [Inferno](inferno-mid) | Medium | HTTP basic auth brute-force, Codiad RCE, sudo tee abuse |
