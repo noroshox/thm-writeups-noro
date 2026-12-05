@@ -14,3 +14,4 @@ Flags and sensitive values are redacted.
 | [Develpy](develpy-mid) | Medium | Python input() eval-injection RCE, writable root-run script, SUID bash |
 | [Inferno](inferno-mid) | Medium | HTTP basic auth brute-force, Codiad RCE, sudo tee abuse |
 | [Mnemonic](mnemonic-mid) | Medium | ZIP/SSH key cracking, FTP brute-force, custom mnemonic decryption, sudo script exit-flow bug |
+| [Lunizz CTF](lunizz-ctf-mid) | Medium | Hardcoded DB creds, stateful RCE via flag flip, decoy services, bcrypt cracking, backdoor PHP service |
