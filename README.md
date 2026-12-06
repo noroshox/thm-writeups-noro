@@ -16,3 +16,4 @@ Flags and sensitive values are redacted.
 | [Mnemonic](mnemonic-mid) | Medium | ZIP/SSH key cracking, FTP brute-force, custom mnemonic decryption, sudo script exit-flow bug |
 | [Lunizz CTF](lunizz-ctf-mid) | Medium | Hardcoded DB creds, stateful RCE via flag flip, decoy services, bcrypt cracking, backdoor PHP service |
 | [Bookstore](bookstore-mid) | Medium | Legacy API LFI, Werkzeug debug PIN recovery, debug console RCE, SUID reverse engineering |
+| [Empline](empline-mid) | Medium | Subdomain discovery, OpenCATS RCE, config credential leak, cap_chown privesc |
