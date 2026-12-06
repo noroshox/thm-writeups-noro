@@ -17,3 +17,4 @@ Flags and sensitive values are redacted.
 | [Lunizz CTF](lunizz-ctf-mid) | Medium | Hardcoded DB creds, stateful RCE via flag flip, decoy services, bcrypt cracking, backdoor PHP service |
 | [Bookstore](bookstore-mid) | Medium | Legacy API LFI, Werkzeug debug PIN recovery, debug console RCE, SUID reverse engineering |
 | [Empline](empline-mid) | Medium | Subdomain discovery, OpenCATS RCE, config credential leak, cap_chown privesc |
+| [Nax](nax-mid) | Medium | Steganography puzzle (Piet), Nagios XI authenticated RCE, Metasploit |
