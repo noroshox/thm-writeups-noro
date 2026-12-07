@@ -18,3 +18,4 @@ Flags and sensitive values are redacted.
 | [Bookstore](bookstore-mid) | Medium | Legacy API LFI, Werkzeug debug PIN recovery, debug console RCE, SUID reverse engineering |
 | [Empline](empline-mid) | Medium | Subdomain discovery, OpenCATS RCE, config credential leak, cap_chown privesc |
 | [Nax](nax-mid) | Medium | Steganography puzzle (Piet), Nagios XI authenticated RCE, Metasploit |
+| [The Server From Hell](the-server-from-hell-mid) | Medium | NFS misconfig, ZIP cracking, SSH port discovery, restricted shell escape, tar capability abuse |
