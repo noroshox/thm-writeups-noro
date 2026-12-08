@@ -20,3 +20,4 @@ Flags and sensitive values are redacted.
 | [Nax](nax-mid) | Medium | Steganography puzzle (Piet), Nagios XI authenticated RCE, Metasploit |
 | [The Server From Hell](the-server-from-hell-mid) | Medium | NFS misconfig, ZIP cracking, SSH port discovery, restricted shell escape, tar capability abuse |
 | [The Supermarket](the-supermarket-mid) | Medium | Stored XSS, insecure cookie deserialization, SQLi, tar checkpoint abuse, Docker group privesc |
+| [StuxCTF](stuxctf-mid) | Medium | Diffie-Hellman key leak, PHP object injection, RFI, trivial sudo misconfig |
