@@ -25,3 +25,4 @@ Flags and sensitive values are redacted.
 | [Biohazard](biohazard-mid) | Medium | Resident Evil themed puzzle chain, multi-layer encoding (base64/32/58, hex, Caesar/ROT) |
 | [Battery](battery-mid) | Medium | Binary string analysis, command whitelist bypass, sudo script replacement |
 | [ConvertMyVideo](convertmyvideo-mid) | Medium | Command injection, .htpasswd hash cracking, writable cron script |
+| [Watcher](watcher-mid) | Medium | LFI+RCE, FTP upload chaining, sudo misconfig, cron hijack, whitelist bypass, exposed SSH key |
