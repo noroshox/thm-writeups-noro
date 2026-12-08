@@ -23,3 +23,4 @@ Flags and sensitive values are redacted.
 | [StuxCTF](stuxctf-mid) | Medium | Diffie-Hellman key leak, PHP object injection, RFI, trivial sudo misconfig |
 | [CMesS](cmess-mid) | Medium | Subdomain credential leak, Gila CMS RCE, backup password leak, tar wildcard injection |
 | [Biohazard](biohazard-mid) | Medium | Resident Evil themed puzzle chain, multi-layer encoding (base64/32/58, hex, Caesar/ROT) |
+| [Battery](battery-mid) | Medium | Binary string analysis, command whitelist bypass, sudo script replacement |
