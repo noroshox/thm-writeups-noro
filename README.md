@@ -27,3 +27,4 @@ Flags and sensitive values are redacted.
 | [ConvertMyVideo](convertmyvideo-mid) | Medium | Command injection, .htpasswd hash cracking, writable cron script |
 | [Watcher](watcher-mid) | Medium | LFI+RCE, FTP upload chaining, sudo misconfig, cron hijack, whitelist bypass, exposed SSH key |
 | [VulnNet](vulnnet-mid) | Medium | Subdomain fuzzing, LFI via referer, ClipBucket authenticated RCE, exposed SSH key, tar checkpoint injection |
+| [Cooctus Stories](cooctus-stories-mid) | Medium | NFS credential leak, custom cipher cracking, GPG decryption, git history leak, bind mount hiding root, sudo umount abuse |
